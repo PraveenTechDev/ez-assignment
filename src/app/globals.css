@@ -1,0 +1,186 @@
+@import url("https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&display=swap");
+
+:root {
+  --bg: #f6f3ee;
+  --card: #ffffff;
+  --text: #1d1d1f;
+  --muted: #6b6b6f;
+  --accent: #0f766e;
+  --accent-2: #0ea5e9;
+  --border: #e5e1d8;
+  --shadow: 0 10px 30px rgba(20, 20, 20, 0.08);
+  --radius: 14px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "IBM Plex Sans", ui-sans-serif, system-ui, -apple-system,
+    "Segoe UI", sans-serif;
+  color: var(--text);
+  background: radial-gradient(circle at 20% 20%, #fff7eb 0%, #f6f3ee 45%, #edf2f7 100%);
+  min-height: 100vh;
+}
+
+main {
+  padding: 40px 24px 80px;
+  max-width: 1200px;
+  margin: 0 auto;
+  display: grid;
+  gap: 32px;
+}
+
+.section {
+  background: var(--card);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  border: 1px solid var(--border);
+  padding: 24px;
+}
+
+.section h2 {
+  margin: 0 0 16px;
+  font-size: 22px;
+}
+
+.badge {
+  display: inline-block;
+  padding: 2px 10px;
+  font-size: 12px;
+  border-radius: 999px;
+  background: #e0f2f1;
+  color: #0f766e;
+  margin-left: 8px;
+}
+
+.button {
+  border: 1px solid var(--border);
+  background: #fff;
+  border-radius: 10px;
+  padding: 6px 10px;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.button.primary {
+  background: var(--accent);
+  color: white;
+  border-color: var(--accent);
+}
+
+.input {
+  border: 1px solid var(--border);
+  padding: 6px 10px;
+  border-radius: 8px;
+  font-size: 13px;
+}
+
+.tree {
+  display: grid;
+  gap: 8px;
+}
+
+.tree-empty {
+  min-height: 24px;
+  border: 1px dashed var(--border);
+  border-radius: 10px;
+  padding: 6px;
+  background: #fcfbf8;
+}
+
+.tree-row {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 12px;
+  padding: 6px 10px;
+  border-radius: 10px;
+  border: 1px solid transparent;
+}
+
+.tree-row:hover {
+  border-color: var(--border);
+  background: #faf9f6;
+}
+
+.tree-row.dragging {
+  opacity: 0.5;
+}
+
+.tree-indent {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.tree-node-title {
+  font-weight: 500;
+}
+
+.tree-node-meta {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.icon-btn {
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.kanban {
+  display: grid;
+  gap: 16px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+@media (max-width: 900px) {
+  .kanban {
+    grid-template-columns: 1fr;
+  }
+}
+
+.column {
+  background: #fbfaf8;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 16px;
+  display: grid;
+  gap: 12px;
+  min-height: 300px;
+}
+
+.column-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+.card {
+  background: white;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  padding: 12px;
+  display: grid;
+  gap: 8px;
+}
+
+.card.dragging {
+  opacity: 0.5;
+}
+
+.card-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.small {
+  font-size: 12px;
+  color: var(--muted);
+}
